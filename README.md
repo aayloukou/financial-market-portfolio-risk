@@ -1,5 +1,13 @@
 # Financial Market & Portfolio Risk Analytics
 
+[Comparateur interactif](https://aayloukou.github.io/financial-market-portfolio-risk/#comparison) · [English summary](https://aayloukou.github.io/financial-market-portfolio-risk/en.html) · [Calculs exécutés](verification.md)
+
+### Deux stratégies au fil des mois
+
+Base 100 avant 2020. L’écart mesure la différence de valeur cumulée en points d’indice à la date choisie. Surveiller conjointement la volatilité et la concentration. Le franc suisse représente en moyenne 46,11 % de la stratégie optimisée.
+
+Lancer `python3 render.py` depuis la racine pour régénérer les deux pages à partir des résultats enregistrés. Le module `comparison.py` contrôle les agrégats et calcule les écarts avant publication. Le bouton Imprimer / PDF utilise le navigateur.
+
 [Rapport et simulateur en ligne](https://aayloukou.github.io/financial-market-portfolio-risk/) · [Étude R Markdown](etude.Rmd) · [Application Shiny](app.R)
 
 Six devises en euros, de 2015 à 2025. Le test de 2020 à 2025 compare un portefeuille de variance minimale sans vente à découvert et une répartition égale. La volatilité passe de 4,47 % à 4,07 % avec 46,11 % du poids moyen en CHF. La VaR GARCH à 99 % est dépassée 21 fois sur 1 538 séances dans les deux cas.

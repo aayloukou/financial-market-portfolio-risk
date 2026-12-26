@@ -66,3 +66,6 @@ s=f"""<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport"
 <p>Annualisation sur 252 observations, taux composé pour les performances, volatilité par écart-type. VaR historique par quantile empirique des pertes et CVaR par moyenne au-delà du seuil. GARCH à moyenne nulle pour les prévisions à une séance. Les poids mensuels utilisent uniquement des données antérieures. L’étude isole le change au comptant, sans rémunération des soldes, coûts de conversion, impôts ni couverture. Aucun taux sans risque ou dividende n’est ajouté. Les cours de référence ne sont pas des prix d’exécution.</p>
 <footer><p>Axel Loukou • <a href="https://github.com/aayloukou/financial-market-portfolio-risk">Code R, séries et application Shiny</a> • <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">Source : Banque centrale européenne</a>. Extraits transformés et calculs de l’auteur. Étude pédagogique, sans recommandation d’investissement.</p></footer><script>{js}</script></html>"""
 Path('docs/index.html').write_text(s)
+
+from comparison import publish
+publish()
