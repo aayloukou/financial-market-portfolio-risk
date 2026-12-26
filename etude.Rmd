@@ -1,0 +1,41 @@
+---
+title: "Le risque de change de six devises face à l’euro"
+author: "Axel Loukou"
+output: html_document
+---
+
+## Recalcul sur les séries BCE
+
+Les deux portefeuilles sont rééquilibrés au début du mois. La matrice de covariance utilise les 504 variations antérieures.
+
+```{r}
+source("model.R")
+stopifnot(length(test)==1538,all(diff(dt)>0),length(out$A$path)==72)
+rbind(Minimum=A$stats,Equipondere=B$stats)
+```
+
+Les colonnes indiquent le rendement composé annualisé, la volatilité, le repli maximal, les paires VaR et CVaR à 95 puis 99 %, et le rendement cumulé.
+
+## Évolution mensuelle et corrélations
+
+```{r}
+matplot(days[test][end],cbind(out$A$path,out$B$path),type="l",lty=1,col=c("#2541b2","#00795d"),ylab="Indice 100",xlab="Date")
+legend("topleft",c("Minimum","Poids égaux"),col=c("#2541b2","#00795d"),lty=1)
+round(cor(x[j,]),2)
+```
+
+## Prévisions de risque
+
+```{r}
+c(attendu=.01*length(test),minimum=A$hits,reference=B$hits)
+do.call(rbind,A$params)
+```
+
+## Frontière de fin de période et stress sur le franc suisse
+
+```{r}
+plot(front[,1],front[,2],type="b",xlab="Volatilité",ylab="Rendement moyen annualisé")
+-0.1*10000*front[1,"CHF"]
+```
+
+Le choc de 10 % concerne uniquement la valeur en euros du franc suisse. Les intérêts et les frais ne sont pas inclus.

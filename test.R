@@ -1,0 +1,10 @@
+source('app.R')
+stopifnot(nrow(g)==41,max(abs(rowSums(g[,3:8])-1))<1e-8,all(g[,3:8]>=0))
+testServer(server,{
+ session$setInputs(capital=10000,idx=1,shock=-10,currency='Toutes')
+ stopifnot(loss()==-1000)
+ session$setInputs(currency='GBP')
+ stopifnot(abs(loss()+1000*g$GBP[1])<1e-8)
+ session$setInputs(idx=41,shock=0)
+ stopifnot(loss()==0,!is.null(output$graph))
+})
